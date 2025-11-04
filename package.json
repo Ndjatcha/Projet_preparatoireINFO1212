@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "body-parser": "^2.2.0",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "selenium": "^2.20.0",
+    "selenium-webdriver": "^4.38.0",
+    "supertest": "^7.1.4"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "scripts": {
+    "test": "npx jest"
+  },
+  "jest": {
+    "verbose": true
+  }
+}

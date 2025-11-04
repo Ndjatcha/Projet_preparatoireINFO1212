@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Page d'identification</title>
+    <link rel="stylesheet" href="ident.css">
+    <script>
+        // Fonction de validation générique
+        function validateForm(formName, requiredFields) {
+            const form = document.forms[formName];
+            for (let field of requiredFields) {
+                const value = form[field].value.trim();
+                if (value === "") {
+                    alert("Veuillez remplir tous les champs obligatoires.");
+                    form[field].focus();
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // Fonctions pour chaque formulaire
+        function validateFormExistant() {
+            return validateForm("formExistant", ["fname", "fmot"]);
+        }
+
+        function validateFormNouveau() {
+            return validateForm("NouveauForm", ["fuser1", "fmotpasse", "fncomplet", "femail"]);
+        }
+    </script>
+</head>
+
+<body>
+    <div class="page-identification">
+        <nav class="navbar">
+            <div class="row">
+                <div class="nav-brand">
+                    <img src="logo.png" alt="" class="logo"> OLLN Incident report system
+                </div>
+                <ul class="nav-links">
+                    <li><a href="/" class="active">Accueil</a></li>
+                    <li><a href="/inc">Incidents</a></li>
+                    <li><a href="/iden">Mon compte</a></li>
+                </ul>
+            </div>
+        </nav><br><br>
+
+        <div class="header">
+            <div class="header-left">
+                <img src="logo.png" alt="Titre avec Logo">
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <input type="search" placeholder="Champs de recherche">
+                </div>
+                <span> <%= nom && nom.length> 0 ? nom : "Nom d'utilisateur" %></span>
+            </div>
+        </div>
+
+        <div class="form-section">
+
+            <h2>Compte existant</h2>
+            <form name="formExistant" action="/login" onsubmit="return validateFormExistant()" method="post">
+                
+                <% if (message && message.length> 0) { %>
+                    <p style="color:red;">
+                        <%= message %>
+                    </p>
+                    <% } %>
+                        <label for="fname">Nom de l'utilisateur</label>
+                        <input type="text" id="fname" name="fname" value="<%= nom || '' %>"><br><br>
+
+                        <label for="fmot">Mot de passe</label>
+                        <input type="password" id="fmot" name="fmot"><br><br>
+
+                        <input type="submit" value="S'identifier">
+            </form><br><br>
+
+            <h2>Nouveau compte</h2>
+            <form name="NouveauForm" action="/connect" onsubmit="return validateFormNouveau()" method="post">
+                <label for="fuser1">Nom de l'utilisateur</label>
+                <input type="text" id="fuser1" name="fuser1"><br><br>
+
+                <label for="fmotpasse">Mot de passe</label>
+                <input type="password" id="fmotpasse" name="fmotpasse"><br><br>
+
+                <label for="fncomplet">Nom complet</label>
+                <input type="text" id="fncomplet" name="fncomplet"><br><br>
+
+                <label for="femail">Adresse e-mail</label>
+                <input type="email" id="femail" name="femail"><br><br>
+
+                <input type="submit" value="S'enregistrer">
+            </form>
+
+        </div>
+    </div>
+</body>
+
+</html>

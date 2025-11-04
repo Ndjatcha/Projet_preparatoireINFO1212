@@ -1,0 +1,144 @@
+/* NAVBAR -------------------------------------------------- */
+.navbar {
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    padding: 12px 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.navbar .row {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-brand {
+    font-weight: 800;
+    letter-spacing: .5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    height: 30px;
+    width: auto;
+}
+
+/* liste de liens */
+.nav-links {
+    list-style: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    position: relative;
+    padding: 6px 4px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color .2s ease-in-out;
+}
+
+.nav-links a:hover {
+    color: #ffd700; /* doré au survol */
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -4px;
+    height: 2px;
+    background: #ffd700;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease-in-out;
+}
+
+.nav-links a:hover::after {
+    transform: scaleX(1);
+}
+
+/* lien ACTIF */
+.nav-links a.active {
+    color: #ffd700;
+}
+.nav-links a.active::after {
+    transform: scaleX(1);
+}
+
+/* Style page d'identification */
+.page-identification body {
+  font-family: Arial, sans-serif;
+}
+
+
+ .page-identification .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.page-identification .header-left {
+  display: flex;
+  align-items: center;
+}
+
+.page-identification .header-left img {
+  height: 40px;
+  margin-right: 10px;
+}
+
+.page-identification .header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.page-identification .search-box input {
+  padding: 5px;
+  font-size: 14px;
+}
+
+.page-identification form {
+   border-radius: 5px;
+  background-color: #f2f2f2;
+  padding: 20px;
+}
+
+.page-identification label {
+  display: inline-block;
+  width: 150px;
+}
+
+.page-identification h2 {
+  margin-bottom: 30px; /* espace sous le h2 */
+}
+.page-identification h2 + h2 {
+  margin-top: 30px; /* espace au-dessus du h2 suivant */
+}
+
+
+.page-identification .form-section {
+   max-width: 720px;
+  margin: 32px auto 60px;
+  padding: 24px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.08);
+  border: 1px solid #e8e8e8;
+}
+.page-identification input[type=submit] {
+  background-color: black;
+  color: white;
+  padding: 14px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}

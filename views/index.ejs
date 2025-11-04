@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Page Principale</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="row">
+            <div class="nav-brand">
+                <img src="logo.png" alt=" " class="logo"> OLLN Incident report system
+            </div>
+            <ul class="nav-links">
+                <li><a href="/" class="active">Accueil</a></li>
+                <li><a href="/inc">Incidents</a></li>
+                <li><a href="/iden">Mon compte</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <div class="header">
+        <div class="header-left">
+            <img src="logo.png" alt="Titre avec Logo">
+        </div>
+        <div class="header-right">
+            <div class="search-box">
+                <input type="search" placeholder="Champs de recherche">
+            </div>
+            <span>
+                <%= nom && nom.length> 0 ? nom : "Nom d'utilisateur" %>
+            </span>
+        </div>
+    </div>
+    <div class="head2">
+        <span class="left"><a href="/inc">Lien pour ajouter un incident</a></span>
+        <span class="right">
+            Jour actuel: <%= dateActuelle %>
+        </span>
+
+
+    </div>
+
+    <table border="1" cellspacing="0" cellpadding="5">
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Adresse</th>
+                <th>Rapporté par</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <% if (incidents.length===0) { %>
+            <tr>
+                <td colspan="4">Aucun incident à afficher</td>
+            </tr>
+            <% } else { %>
+                <% incidents.forEach(function(incident) { %>
+                    <tr>
+                        <td>
+                            <%= incident.description %>
+                        </td>
+                        <td>
+                            <%= incident.adresse %>
+                        </td>
+                        <td>
+                            <%= incident.rapporteur %>
+                        </td>
+                        <td>
+                            <%= incident.date %>
+                        </td>
+                    </tr>
+                    <% }); %>
+                        <% } %>
+
+
+    </table>
+
+</body>
+
+</html>

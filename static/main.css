@@ -1,0 +1,230 @@
+/* NAVBAR -------------------------------------------------- */
+.navbar {
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    padding: 12px 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.navbar .row {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-brand {
+    font-weight: 800;
+    letter-spacing: .5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    height: 30px;
+    width: auto;
+}
+
+/* liste de liens */
+.nav-links {
+    list-style: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    position: relative;
+    padding: 6px 4px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color .2s ease-in-out;
+}
+
+.nav-links a:hover {
+    color: #ffd700; /* doré au survol */
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -4px;
+    height: 2px;
+    background: #ffd700;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease-in-out;
+}
+
+.nav-links a:hover::after {
+    transform: scaleX(1);
+}
+
+/* lien ACTIF */
+.nav-links a.active {
+    color: #ffd700;
+}
+.nav-links a.active::after {
+    transform: scaleX(1);
+}
+
+/* SECTION PRINCIPALE ------------------------------------- */
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    margin: 0;
+    color: #333;
+}
+
+.head2 {
+    display: flex;           /* active le mode flex */
+    justify-content: space-between; /* espace entre les éléments */
+    align-items: center;     /* aligne verticalement sur la ligne */
+    padding: 10px;           /* optionnel : un peu d’espace autour */
+}
+
+.head2 a {
+    color: #007bff;          /* couleur du lien */
+}
+
+.head2 .right {
+    font-weight: bold;        /* met la date en gras (optionnel) */
+}
+
+label {
+    font-weight: bold;
+    margin-right: 6px;
+}
+
+input[type="text"] {
+    padding: 6px 10px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+}
+
+/* TABLEAU ------------------------------------------------- */
+table {
+    width: 90%;
+    max-width: 1100px;
+    margin: 20px auto 40px;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+thead {
+    background: #333;
+    color: white;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+tbody tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+tbody tr:hover {
+    background: #f1f1f1;
+}
+/* FORMULAIRES — Création d’un incident */
+.form-section{
+  max-width: 720px;
+  margin: 32px auto 60px;
+  padding: 24px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.08);
+  border: 1px solid #e8e8e8;
+}
+.form-section h2{
+  margin: 0 0 16px;
+  font-size: 1.4rem;
+}
+
+.incident-form .form-group{ margin-bottom: 16px; }
+.incident-form label{
+  display:block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+.incident-form input[type="text"],
+.incident-form input[type="file"],
+.incident-form select,
+.incident-form textarea{
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+  background: #fff;
+  outline: none;
+}
+.incident-form textarea{ min-height: 140px; resize: vertical; }
+.incident-form input[type="text"]:focus,
+.incident-form select:focus,
+.incident-form textarea:focus{
+  border-color: #666;
+  box-shadow: 0 0 0 3px rgba(255,215,0,.2);
+}
+
+.form-buttons{
+  display:flex;
+  justify-content:flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.header-left img {
+  height: 40px;
+  margin-right: 10px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.search-box input {
+  padding: 5px;
+  font-size: 14px;
+}
+.btn-submit{
+  background: #111;
+  color:#fff;
+  border: 1px solid #111;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.btn-submit:hover{ filter: brightness(1.06); }
+
+/* Bandeau recherche/date de haut de page */
+.head2 .recherche{ display:flex; align-items:center; gap:8px; }
+.head2 input[type="search"]{ padding: 6px 10px; border:1px solid #aaa; border-radius:6px; }
+
+/* Responsive */
+@media (max-width: 800px){
+  .head2{ flex-direction: column; align-items:flex-start; gap:14px; }
+  .form-section{ margin: 20px 12px 40px; padding: 18px; }
+}
